@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev-Detective (Dark Mode)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Dev-Detective</h1>
+            <div class="toggle-container">
+                <span id="mode-label">Single Search</span>
+                <label class="switch">
+                    <input type="checkbox" id="mode-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span>Battle Mode</span>
+            </div>
+        </header>
+
+        <!-- Phase 1 & 2: Single User Search -->
+        <section id="single-mode-view" class="view active">
+            <form id="single-form" class="search-form">
+                <input type="text" id="single-input" placeholder="Search GitHub username..." required>
+                <button type="submit">Search</button>
+            </form>
+            <div id="single-spinner" class="spinner hidden"></div>
+            <div id="single-error" class="error-state hidden"></div>
+            <div id="single-profile-container" class="profile-container hidden">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Phase 3: Battle Mode -->
+        <section id="battle-mode-view" class="view hidden">
+            <form id="battle-form" class="search-form">
+                <input type="text" id="battle-input-1" placeholder="Player 1 username..." required>
+                <input type="text" id="battle-input-2" placeholder="Player 2 username..." required>
+                <button type="submit">Battle!</button>
+            </form>
+            <div id="battle-spinner" class="spinner hidden"></div>
+            <div id="battle-error" class="error-state hidden"></div>
+            <div id="battle-results-container" class="battle-grid hidden">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
